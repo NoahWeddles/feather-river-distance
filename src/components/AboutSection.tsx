@@ -32,7 +32,7 @@ export default function AboutSection() {
 
   return (
     /* About section - shared container width/padding for consistent alignment */
-    <main className="w-full overflow-hidden bg-[#151515] text-white">
+      <main id="about" className="w-full overflow-hidden bg-[#151515] text-white">
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-24 lg:px-16">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-16">
           {/* Left: section copy */}
@@ -55,7 +55,7 @@ export default function AboutSection() {
               {/* Section accent line */}
               <div ref={lineRef} aria-hidden="true">
                 <div
-                  className={`mx-auto h-0.5 w-36 bg-blue-500 transition-all delay-200 duration-700 ease-out motion-reduce:transition-none ${
+                  className={`mx-auto h-0.5 w-48 bg-blue-500 transition-all delay-200 duration-700 ease-out motion-reduce:transition-none ${
                     lineInView ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
                   }`}
                 />

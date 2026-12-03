@@ -135,7 +135,7 @@ export default function HomeHero() {
               type="button"
               onClick={prev}
               aria-label="Previous photo"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-white/80 bg-black/20 text-white transition-colors duration-200 hover:bg-white hover:text-black"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-black/20 text-white transition-colors duration-200 hover:bg-white hover:text-black"
             >
               <svg
                 aria-hidden="true"
@@ -166,7 +166,7 @@ export default function HomeHero() {
               type="button"
               onClick={next}
               aria-label="Next photo"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-white/80 bg-black/20 text-white transition-colors duration-200 hover:bg-white hover:text-black"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-black/20 text-white transition-colors duration-200 hover:bg-white hover:text-black"
             >
               <svg
                 aria-hidden="true"

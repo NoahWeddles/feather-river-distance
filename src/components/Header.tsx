@@ -10,8 +10,9 @@ export default function Header() {
                 }`}
         >
             <HeaderButton displayText={"Home"} link={"/home"} />
-            <HeaderButton displayText={"About"} link={"/home"} />
-            <HeaderButton displayText={"Coaches"} link={"/home"} />
+            <HeaderButton displayText={"About"} link={"/home#about"} />
+            <HeaderButton displayText={"Coaches"} link={"/home#coaches"} />
+            <DividerBar />
             <HeaderButton displayText={"Results"} link={"/home"} />
             <HeaderButton displayText={"Gallery"} link={"/home"} />
             <HeaderButton displayText={"Team Store"} link={"/home"} />
@@ -31,4 +32,10 @@ function HeaderButton({ displayText, link }: { displayText: string, link: string
             </div>
         </Link>
     );
+}
+
+function DividerBar(){
+    return(
+        <div className="h-10 w-1 bg-white"/>
+    )
 }
