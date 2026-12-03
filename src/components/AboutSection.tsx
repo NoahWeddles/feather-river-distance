@@ -31,7 +31,7 @@ export default function AboutSection() {
     const [lineRef, lineInView] = useInView();
 
     return (
-        <main className="h-[85vh] w-full flex items-center overflow-hidden bgc text-white">
+        <main className="h-[85vh] w-full flex items-center overflow-hidden bg-[#151515] text-white">
             {/* left */}
             <div className="w-1/2 flex justify-end">
                 {/* shared wrapper that sets one left edge */}
