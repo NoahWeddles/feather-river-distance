@@ -1,5 +1,6 @@
 import backgroundImage from "../assets/15ca4e44-1ec8-4d27-ab2c-3d25aaafe31f.jfif";
 import logo from "../assets/download.png";
+import Header from "./Header";
 
 export default function HomeHero() {
   return (
@@ -11,6 +12,8 @@ export default function HomeHero() {
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
+    
+        <Header />
 
       <div className="relative z-10 flex min-h-screen flex-col px-6 py-6 sm:px-10 sm:py-8">
         <header className="flex items-start">
