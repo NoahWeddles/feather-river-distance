@@ -1,7 +1,6 @@
-export default function App() {
+import HomeHero from "./components/HomeHero";
 
-  return (
-    <>
-    </>
-  )
+export default function App() {
+  return <HomeHero />;
 }
+
