@@ -31,14 +31,14 @@ export default function AboutSection() {
     const [lineRef, lineInView] = useInView();
 
     return (
-        <main className="h-screen w-full flex items-center overflow-hidden bg-[#151515] text-white">
+        <main className="h-[85vh] w-full flex items-center overflow-hidden bg-[#151515] text-white">
             {/* left */}
             <div className="w-1/2 flex justify-end">
                 {/* shared wrapper that sets one left edge */}
                 <div className="w-full max-w-xl px-6 text-left">
                     <div ref={headingRef}>
                         <h1
-                            className={`font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em] text-white transition-all duration-1000 ease-out motion-reduce:transition-none ${headingInView ? "translate-y-0 opacity-100" : "-translate-y-8 opacity-0"
+                            className={`font-['Bebas_Neue',sans-serif] text-6xl leading-none tracking-[0.04em] text-white transition-all duration-1000 ease-out motion-reduce:transition-none ${headingInView ? "translate-y-0 opacity-100" : "-translate-y-8 opacity-0"
                                 }`}
                         >
                             WHO WE ARE
