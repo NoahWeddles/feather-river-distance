@@ -1,4 +1,4 @@
-import backgroundImage from "../assets/15ca4e44-1ec8-4d27-ab2c-3d25aaafe31f.jfif";
+import backgroundImage from "../assets/A7402232 PNG.png";
 import logo from "../assets/download.png";
 import Header from "./Header";
 
@@ -9,11 +9,11 @@ export default function HomeHero() {
         src={backgroundImage}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[center_0%]"
       />
       <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
-    
-        <Header />
+
+      <Header />
 
       <div className="relative z-10 flex min-h-screen flex-col px-6 py-6 sm:px-10 sm:py-8">
         <header className="flex items-start">
@@ -25,11 +25,11 @@ export default function HomeHero() {
         </header>
 
         <section className="flex flex-1 items-center justify-center">
-          <div className="max-w-5xl text-center">
-            <h1 className="font-['Bebas_Neue',sans-serif] text-6xl leading-none tracking-[0.04em] text-white sm:text-7xl md:text-8xl lg:text-9xl">
+          <div className="max-w-4xl text-center">
+            <h1 className="font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
               FEATHER RIVER DISTANCE
             </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
+            <p className="mx-auto mt-5 max-w-2xl font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
               A USATF affiliated youth distance running club in Yuba City,
               California. Track and cross country for athletes ages 10–18 of
               all ability levels.
