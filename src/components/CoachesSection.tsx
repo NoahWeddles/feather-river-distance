@@ -122,34 +122,24 @@ function CoachCard({
 
 export default function CoachesSection() {
   const [headingRef, headingInView] = useInView(0.4);
-  const [lineRef, lineInView] = useInView(0.5);
 
   return (
-    /* Coaches section */
-    <section className="w-full overflow-hidden bg-[#151515] px-6 py-20 text-white sm:px-10 lg:px-16">
-      <div className="mx-auto max-w-7xl">
+    /* Coaches section - shared container width/padding for consistent alignment */
+    <section className="w-full overflow-hidden bg-[#151515] text-white">
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-24 lg:px-16">
         {/* Section heading */}
         <div ref={headingRef} className="max-w-3xl">
           <h2
-            className={`font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em] text-white transition-all duration-1000 ease-out motion-reduce:transition-none ${
+            className={`font-['Bebas_Neue',sans-serif] text-6xl leading-none tracking-[0.04em] text-white transition-all duration-1000 ease-out motion-reduce:transition-none ${
               headingInView ? "translate-y-0 opacity-100" : "-translate-y-8 opacity-0"
             }`}
           >
             OUR COACHES
           </h2>
           <p className="mt-6 font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/85 sm:text-base md:text-lg">
-            Meet the people behind Feather River Distance Track Club.
+            Experienced, athlete-focused coaches committed to long-term
+            development, confidence, and a love for distance running.
           </p>
-
-          {/* Accent line */}
-          <div ref={lineRef} aria-hidden="true" className="mt-8">
-            <div
-              className={`h-0.5 w-36 bg-blue-500 transition-all delay-200 duration-700 ease-out motion-reduce:transition-none ${
-                lineInView ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-              }`}
-              style={{ transformOrigin: "left" }}
-            />
-          </div>
         </div>
 
         {/* Coach cards */}
