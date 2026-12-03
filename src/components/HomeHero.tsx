@@ -9,7 +9,7 @@ export default function HomeHero() {
         src={backgroundImage}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-[center_0%]"
+        className="absolute inset-0 h-full w-full object-cover object-[center_50%]"
       />
       <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
 
@@ -34,6 +34,12 @@ export default function HomeHero() {
               California. Track and cross country for athletes ages 10–18 of
               all ability levels.
             </p>
+            <button
+              type="button"
+              className="mt-8 inline-flex rounded-none border border-white px-8 py-3 font-['Montserrat',sans-serif] text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:border-[#015A8D] hover:bg-[#015A8D]"
+            >
+              Join the Club
+            </button>
           </div>
         </section>
       </div>
