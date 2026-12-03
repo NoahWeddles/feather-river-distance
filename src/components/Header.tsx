@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 
-export default function Header(){
-    return(
-        <div className="w-165 h-15 bg-linear-to-r absolute right-5 top-5 from-white/10 to-white/5 backdrop-blur-md backdrop-saturate-150 border border-white/5 shadow-lg flex gap-10 items-center justify-center">
+export default function Header() {
+    return (
+        <div className="absolute top-3 left-3 right-3 md:left-auto md:right-5 md:top-5 md:w-2/3 lg:w-1/2 xl:w-1/3 h-12 md:h-18 rounded-xl bg-linear-to-r from-white/10 to-white/5 backdrop-blur-md backdrop-saturate-150 border border-white/5 shadow-lg flex items-center overflow-x-auto">
             <HeaderButton displayText={"Home"} link={"/home"} />
             <HeaderButton displayText={"About"} link={"/home"} />
             <HeaderButton displayText={"Coaches"} link={"/home"} />
@@ -14,9 +14,9 @@ export default function Header(){
     );
 }
 
-function HeaderButton({displayText, link} : {displayText: string, link: string}){
-    return(
-        <Link to={link} className="block text-md text-white">
+function HeaderButton({ displayText, link }: { displayText: string, link: string }) {
+    return (
+        <Link to={link} className="flex items-center justify-center whitespace-nowrap px-3 text-xs sm:text-sm lg:text-base xl:text-xl text-white h-full w-full hover:bg-red-500 active:bg-blue-500">
             {displayText}
         </Link>
     );
