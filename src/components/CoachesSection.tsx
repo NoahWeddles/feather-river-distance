@@ -125,7 +125,7 @@ export default function CoachesSection() {
 
   return (
     /* Coaches section - shared container width/padding for consistent alignment */
-    <section className="w-full overflow-hidden bg-[#151515] text-white">
+      <section id="coaches" className="w-full overflow-hidden bg-[#151515] text-white">
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-24 lg:px-16">
         {/* Section heading */}
         <div ref={headingRef} className="max-w-3xl">
