@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function Header() {
     return (
-        <div className="z-199 absolute top-3 left-3 right-3 md:left-auto md:right-5 md:top-5 md:w-2/3 lg:w-1/2 xl:w-9/24 h-12 md:h-18 flex items-center overflow-x-auto font-['Bebas_Neue',sans-serif]">
+        <div className="z-199 fixed top-3 left-3 right-3 md:left-auto md:right-5 md:top-5 md:w-2/3 lg:w-1/2 xl:w-9/24 h-12 md:h-18 flex items-center overflow-x-auto font-['Bebas_Neue',sans-serif]">
             <HeaderButton displayText={"Home"} link={"/home"} />
             <HeaderButton displayText={"About"} link={"/home"} />
             <HeaderButton displayText={"Coaches"} link={"/home"} />
