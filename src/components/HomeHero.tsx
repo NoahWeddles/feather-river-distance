@@ -16,9 +16,9 @@ const imageModules = import.meta.glob("../assets/pictures/*.{png,jpg,jpeg,webp}"
 
 // Per-image framing tweaks: adjust position ("x% y%") and scale (1 = normal) as needed.
 const imageSettings: Record<string, Partial<Pick<HeroImage, "position" | "scale">>> = {
-  "A7402232 PNG.png": { position: "center 55%", scale: 1 },
+  "A7402232 PNG.png": { position: "center 60%", scale: 1 },
   "A7404723 PNG.png": { position: "center 20%", scale: 1 },
-  "A7405133 PNG.png": { position: "center 9%", scale: 1 },
+  "A7405133 PNG.png": { position: "center 18%", scale: 1 },
   "A7405517 PNG.png": { position: "center 41%", scale: 1 },
 };
 
