@@ -9,8 +9,6 @@ export default function App() {
       <HomeHero />
       <AboutSection />
       <CoachesSection />
-      <HomeHero />  
-      <AboutSection />
       <Footer />
     </div>
   );
