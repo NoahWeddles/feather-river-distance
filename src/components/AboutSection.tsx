@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import photo from "../assets/pictures/A7404977 PNG.png";
+import photo from "../assets/non hero pictures/A7404977 PNG.png";
 
 function useInView() {
     const ref = useRef<HTMLDivElement>(null);
