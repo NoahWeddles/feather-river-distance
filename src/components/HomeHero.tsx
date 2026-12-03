@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import logo from "../assets/download.png";
 import Header from "./Header";
+import SiteLogo from "./SiteLogo";
 
 type HeroImage = {
   src: string;
@@ -16,9 +16,9 @@ const imageModules = import.meta.glob("../assets/pictures/*.{png,jpg,jpeg,webp}"
 
 // Per-image framing tweaks: adjust position ("x% y%") and scale (1 = normal) as needed.
 const imageSettings: Record<string, Partial<Pick<HeroImage, "position" | "scale">>> = {
-  "A7402232 PNG.png": { position: "center 55%", scale: 1 },
+  "A7402232 PNG.png": { position: "center 20%", scale: 1 },
   "A7404723 PNG.png": { position: "center 20%", scale: 1 },
-  "A7405133 PNG.png": { position: "center 9%", scale: 1 },
+  "A7405133 PNG.png": { position: "center 20%", scale: 1 },
   "A7405517 PNG.png": { position: "center 20%", scale: 1 },
 };
 
@@ -41,6 +41,7 @@ export default function HomeHero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Pause auto-scroll when the user scrolls down the page.
   useEffect(() => {
     const onScroll = () => setPaused(window.scrollY > 20);
     onScroll();
@@ -48,6 +49,7 @@ export default function HomeHero() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Advance to the next slide on a timer unless paused.
   useEffect(() => {
     if (paused || images.length <= 1) return;
     const timer = window.setInterval(() => {
@@ -65,8 +67,11 @@ export default function HomeHero() {
   };
 
   return (
+    /* Page wrapper - dark background behind hero and scroll spacer */
     <div className="bg-black">
+      {/* Hero section - full-screen image carousel with overlay content */}
       <main className="relative min-h-screen w-full overflow-hidden text-white">
+        {/* Background carousel images */}
         {images.map((image, i) => (
           <img
             key={image.src}
@@ -82,29 +87,36 @@ export default function HomeHero() {
             }}
           />
         ))}
+
+        {/* Dark overlay for text readability */}
         <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
 
+        {/* Top navigation/header */}
         <Header />
 
+        {/* Foreground content layer */}
         <div className="relative z-10 flex min-h-screen flex-col px-6 py-6 sm:px-10 sm:py-8">
+          {/* Logo area */}
           <header className="flex items-start">
-            <img
-              src={logo}
-              alt="Feather River Distance logo"
-              className="h-14 w-auto sm:h-16 md:h-20"
-            />
+            <SiteLogo />
           </header>
 
+          {/* Centered hero copy and CTA */}
           <section className="flex flex-1 items-center justify-center">
             <div className="max-w-4xl pb-24 text-center">
+              {/* Primary heading */}
               <h1 className="font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
                 FEATHER RIVER DISTANCE
               </h1>
+
+              {/* Secondary description */}
               <p className="mx-auto mt-5 max-w-2xl font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
                 A USATF affiliated youth distance running club in Yuba City,
                 California. Track and cross country for athletes ages 10–18 of
                 all ability levels.
               </p>
+
+              {/* Call-to-action button */}
               <button
                 type="button"
                 className="mt-8 inline-flex rounded-none border border-white px-8 py-3 font-['Montserrat',sans-serif] text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:border-[#015A8D] hover:bg-[#015A8D]"
@@ -115,8 +127,10 @@ export default function HomeHero() {
           </section>
         </div>
 
+        {/* Carousel controls: prev/next buttons with progress bar between them */}
         <div className="absolute inset-x-0 bottom-6 z-20 px-6 sm:bottom-8 sm:px-10">
           <div className="flex items-center gap-4 sm:gap-6">
+            {/* Previous slide button */}
             <button
               type="button"
               onClick={prev}
@@ -134,6 +148,8 @@ export default function HomeHero() {
                 <path d="M15 18l-6-6 6-6" />
               </svg>
             </button>
+
+            {/* Slide progress bar */}
             <div className="h-1 flex-1 bg-white/20">
               <div
                 key={`${index}-${paused ? "paused" : "playing"}`}
@@ -144,6 +160,8 @@ export default function HomeHero() {
                 }}
               />
             </div>
+
+            {/* Next slide button */}
             <button
               type="button"
               onClick={next}
@@ -164,6 +182,8 @@ export default function HomeHero() {
           </div>
         </div>
       </main>
+
+      {/* Scroll spacer - gives page room to scroll so hero auto-scroll can pause */}
       <div className="h-[40vh] bg-black" aria-hidden="true" />
     </div>
   );
