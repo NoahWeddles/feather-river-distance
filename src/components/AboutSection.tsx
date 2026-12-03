@@ -1,32 +1,27 @@
-
-
 export default function AboutSection() {
     return (
-        <main className="relative min-h-screen w-full overflow-hidden bg-black text-white">
+        <main className="min-h-screen w-full flex items-center overflow-hidden bg-black text-white">
+            {/* left */}
+            <div className="w-3/4 flex justify-center">
+                {/* shared wrapper that sets one left edge */}
+                <div className="w-full max-w-xl px-6 text-left">
+                    <h1 className="font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em] text-white">
+                        WHO WE ARE
+                    </h1>
 
-
-            <div className="relative z-10 flex min-h-screen flex-col px-6 py-6 sm:px-10 sm:py-8">
-                <header className="flex items-start">
-                </header>
-
-                <section className="flex flex-1 items-center justify-center">
-                    <div className="max-w-4xl text-center">
-                        <h1 className="font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
-                            FEATHER RIVER DISTANCE
-                        </h1>
-                        <p className="mx-auto mt-5 max-w-2xl font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
-                            A USATF affiliated youth distance running club in Yuba City,
-                            California. Track and cross country for athletes ages 10–18 of
-                            all ability levels.
+                    <div className="mt-10 space-y-6 font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
+                        <p>
+                            Feather River Distance Track Club is a USATF-affiliated youth running club based in Yuba City, California. Founded in 2026, we specialize in distance running through track and cross country, welcoming athletes ages 10–18 of all experience and ability levels.
                         </p>
-                        <button
-                            type="button"
-                            className="mt-8 inline-flex rounded-none border border-white px-8 py-3 font-['Montserrat',sans-serif] text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:border-[#015A8D] hover:bg-[#015A8D]"
-                        >
-                            Join the Club
-                        </button>
+                        <p>
+                            Our program operates seasonally, with training and competition throughout much of the year. Whether you are new to running or an experienced competitor, there is a place for you here.
+                        </p>
                     </div>
-                </section>
+                </div>
+            </div>
+
+            {/* right */}
+            <div className="w-1/4">
             </div>
         </main>
     );
