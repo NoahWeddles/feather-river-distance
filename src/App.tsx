@@ -1,19 +1,19 @@
 import HomeHero from "./components/HomeHero";
 import AboutSection from "./components/AboutSection";
-import Footer from "./components/Footer";
-import CoachesSection from "./components/CoachesSection";
 import SectionDivider from "./components/SectionDivider";
-
+import CoachesSection from "./components/CoachesSection";
+import InstagramStrip from "./components/InstagramStrip";
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
     <div>
-        <HomeHero />  
-        <AboutSection />
-        <SectionDivider />
-        <CoachesSection />
-        <Footer />
+      <HomeHero />
+      <AboutSection />
+      <SectionDivider />
+      <CoachesSection />
+      <InstagramStrip />
+      <Footer />
     </div>
   );
 }
-
