@@ -183,8 +183,6 @@ export default function HomeHero() {
         </div>
       </main>
 
-      {/* Scroll spacer - gives page room to scroll so hero auto-scroll can pause */}
-      <div className="h-[40vh] bg-black" aria-hidden="true" />
     </div>
   );
 }
