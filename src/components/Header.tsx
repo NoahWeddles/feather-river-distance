@@ -9,14 +9,14 @@ export default function Header() {
             className={`z-199 fixed top-3 left-3 right-3 md:left-auto md:right-5 md:top-5 md:w-2/3 lg:w-1/2 xl:w-9/24 h-12 md:h-18 flex items-center overflow-x-auto font-['Bebas_Neue',sans-serif] transition-all duration-300 ease-out motion-reduce:transition-none has-[:focus-visible]:translate-y-0 has-[:focus-visible]:opacity-100 ${hidden ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100"
                 }`}
         >
-            <HeaderButton displayText={"Home"} link={"/home"} />
-            <HeaderButton displayText={"About"} link={"/home#about"} />
-            <HeaderButton displayText={"Coaches"} link={"/home#coaches"} />
+            <HeaderButton displayText={"Home"} link={"/"} />
+            <HeaderButton displayText={"About"} link={"/#about"} />
+            <HeaderButton displayText={"Coaches"} link={"/#coaches"} />
             <DividerBar />
-            <HeaderButton displayText={"Results"} link={"/home"} />
-            <HeaderButton displayText={"Gallery"} link={"/home"} />
-            <HeaderButton displayText={"Team Store"} link={"/home"} />
-            <HeaderButton displayText={"Contact"} link={"/home"} />
+            <HeaderButton displayText={"Results"} link={"/"} />
+            <HeaderButton displayText={"Gallery"} link={"/gallery"} />
+            <HeaderButton displayText={"Team Store"} link={"/"} />
+            <HeaderButton displayText={"Contact"} link={"/"} />
         </div>
     );
 }
