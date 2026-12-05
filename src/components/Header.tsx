@@ -11,8 +11,8 @@ export default function Header() {
         >
             <HeaderButton displayText={"Home"} link={"/"} />
             <HeaderButton displayText={"About"} link={"/#about"} />
-            <HeaderButton displayText={"Coaches"} link={"/#coaches"} />
             <DividerBar />
+            <HeaderButton displayText={"Coaches"} link={"/coaches"} />
             <HeaderButton displayText={"Results"} link={"/"} />
             <HeaderButton displayText={"Gallery"} link={"/gallery"} />
             <HeaderButton displayText={"Team Store"} link={"/"} />
