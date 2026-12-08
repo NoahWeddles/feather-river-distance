@@ -79,17 +79,17 @@ function CoachesBanner() {
 
   return (
     /* Top banner - photo with dark overlay, fading into the page background */
-    <section className="relative flex h-[55vh] min-h-[360px] w-full items-center justify-center overflow-hidden">
+    <section className="relative flex h-[55vh] min-h-90 w-full items-center justify-center overflow-hidden">
       <img
         src={bannerPhoto}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: "center 60%" }}
+        style={{ objectPosition: "center 25%" }}
       />
-      <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
       <div
-        className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-[#151515]"
+        className="absolute  bottom-0 h-40 bg-[#151515]"
         aria-hidden="true"
       />
 
@@ -119,8 +119,8 @@ function CoachesBanner() {
             headingInView ? "opacity-100" : "opacity-0"
           }`}
         >
-          Experienced, athlete-focused coaches committed to long-term development, confidence, and a
-          love for distance running.
+          Meet our experienced, athlete-focused coaches committed to long-term development, confidence, and a
+          strong love for distance running.
         </p>
       </div>
     </section>
@@ -171,7 +171,7 @@ function CoachProfile({ coach, reverse }: { coach: Coach; reverse: boolean }) {
             <h3 className="font-['Bebas_Neue',sans-serif] text-3xl tracking-[0.04em] text-white">
               Coaching Philosophy
             </h3>
-            <blockquote className="mt-5 space-y-4 border-l-2 border-blue-500 pl-6 font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/80 sm:text-base">
+            <blockquote className="mt-5 space-y-4pl-6 font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/80 sm:text-base">
               {philosophy.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
