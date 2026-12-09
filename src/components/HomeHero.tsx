@@ -20,6 +20,7 @@ const imageSettings: Record<string, Partial<Pick<HeroImage, "position" | "scale"
   "A7404723 PNG.png": { position: "center 20%", scale: 1 },
   "A7405133 PNG.png": { position: "center 18%", scale: 1 },
   "A7405517 PNG.png": { position: "center 41%", scale: 1 },
+  "A7400536 PNG.png": { position: "center 11%", scale: 1 },
 };
 
 const images: HeroImage[] = Object.entries(imageModules)

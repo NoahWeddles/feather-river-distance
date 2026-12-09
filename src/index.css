@@ -26,6 +26,16 @@ body {
   margin: 0;
 }
 
+/* Hide scrollbars everywhere while keeping scrolling (wheel, touch, keys) */
+* {
+  scrollbar-width: none; /* Firefox, modern Chrome/Edge */
+  -ms-overflow-style: none; /* old Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Safari, older Chrome */
+}
+
 @keyframes hero-progress {
   from {
     transform: scaleX(0);
