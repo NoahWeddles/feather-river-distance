@@ -98,7 +98,7 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
     return (
         <section className="grid grid-cols-3 bg-[#151515] px-6 py-12 sm:px-10 lg:px-16">
             <div className="col-span-1 font-['Bebas_Neue',sans-serif] text-white text-5xl text-right pr-5 mr-5 border-r-2 border-white/50">
-                {MONTHS[month-1]}
+                {MONTHS[month]}
             </div>
             <div className="mx-auto max-w-5xl w-full">
                 {/* Weekday labels - one per column */}
