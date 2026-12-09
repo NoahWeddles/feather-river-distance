@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Gallery from "./pages/Gallery";
 import Coaches from "./pages/Coaches";
 import About from "./pages/About";
+import Results from "./pages/Results";
 import Schedule from "./pages/Schedule";
 import PrototypeGallery from "./pages/PrototypeGallery";
 import PrototypeSheets from "./pages/PrototypeSheets";
@@ -13,6 +14,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/coaches" element={<Coaches />} />
+            <Route path="/results" element={<Results />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/prototype_gallery" element={<PrototypeGallery />} />
             <Route path="/prototype_schedule" element={<Schedule />} />

@@ -14,7 +14,7 @@ const resultLinks = [
   {
     sport: "Track & Field Outdoor",
     href: "https://www.athletic.net/team/99671/track-and-field-outdoor/2027",
-    description: "Meet results and team performances from the outdoor track and field season.",
+    description: "Meet results and team performances from the track and field season.",
   },
 ];
 
