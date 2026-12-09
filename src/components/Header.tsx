@@ -13,7 +13,7 @@ export default function Header() {
             <DividerBar />
             <HeaderButton displayText={"About"} link={"/about"} />
             <HeaderButton displayText={"Coaches"} link={"/coaches"} />
-            <HeaderButton displayText={"Results"} link={"/"} />
+            <HeaderButton displayText={"Results"} link={"/results"} />
             <HeaderButton displayText={"Gallery"} link={"/gallery"} />
             <HeaderButton displayText={"Team Store"} link={"/"} />
             <HeaderButton displayText={"Contact"} link={"/"} />
