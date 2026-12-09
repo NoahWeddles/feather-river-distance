@@ -96,11 +96,6 @@ function AboutBanner() {
                 >
                     ABOUT
                 </h1>
-                <div
-                    className={`mx-auto mt-5 h-0.5 w-48 bg-blue-500 transition-all delay-300 duration-700 ease-out motion-reduce:transition-none ${headingInView ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-                        }`}
-                    aria-hidden="true"
-                />
                 <p
                     className={`mx-auto mt-6 max-w-2xl font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/90 transition-opacity delay-500 duration-1000 ease-out motion-reduce:transition-none sm:text-base md:text-lg ${headingInView ? "opacity-100" : "opacity-0"
                         }`}
@@ -141,7 +136,6 @@ function AboutBlock({ title, children }: { title: string; children: ReactNode })
                 <h2 className="font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em] text-white sm:text-6xl">
                     {title}
                 </h2>
-                <div className="mt-5 h-0.5 w-16 bg-blue-500" aria-hidden="true" />
             </div>
 
             <div className="font-['Montserrat',sans-serif] text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">

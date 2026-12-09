@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import useHideOnScroll from "../hooks/useHideOnScroll";
 
-export default function Header() {
-    const hidden = useHideOnScroll();
+/* forceHidden hides the header regardless of scroll, e.g. while a side panel is open */
+export default function Header({ forceHidden = false }: { forceHidden?: boolean }) {
+    const hidden = useHideOnScroll() || forceHidden;
 
     return (
         <div
