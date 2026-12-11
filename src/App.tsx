@@ -17,7 +17,7 @@ export default function App() {
             <Route path="/results" element={<Results />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/prototype_gallery" element={<PrototypeGallery />} />
-            <Route path="/prototype_schedule" element={<Schedule />} />
+            <Route path="/schedule" element={<Schedule />} />
             <Route path="/prototype_sheets" element={<PrototypeSheets />} />
         </Routes>
     );

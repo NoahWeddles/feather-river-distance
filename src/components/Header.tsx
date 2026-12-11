@@ -16,7 +16,7 @@ export default function Header({ forceHidden = false }: { forceHidden?: boolean 
             <HeaderButton displayText={"Coaches"} link={"/coaches"} />
             <HeaderButton displayText={"Results"} link={"/results"} />
             <HeaderButton displayText={"Gallery"} link={"/gallery"} />
-            <HeaderButton displayText={"Team Store"} link={"/"} />
+            <HeaderButton displayText={"Schedule"} link={"/schedule"} />
             <HeaderButton displayText={"Contact"} link={"/"} />
         </div>
     );
