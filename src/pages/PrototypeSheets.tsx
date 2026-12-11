@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { fetchCsv } from "../lib/sheets";
 
 /*
  * Prototype: read values from a Google Sheet and show them on the site.
@@ -120,13 +121,7 @@ export default function PrototypeSheets() {
 
 /* Downloads the published CSV and returns its key/value rows */
 async function fetchSheet(csvUrl: string): Promise<Row[]> {
-    const res = await fetch(csvUrl, { cache: "no-store" });
-    if (!res.ok) throw new Error(`Request failed: ${res.status} ${res.statusText}`);
-    const text = await res.text();
-    if (text.trimStart().startsWith("<")) {
-        throw new Error("Got a web page instead of CSV. Use the 'Publish to web' CSV link, not the normal share link.");
-    }
-    return toRows(parseCsv(text));
+    return toRows(await fetchCsv(csvUrl));
 }
 
 /* Turns CSV rows into key/value pairs, skipping the header row and blank keys */
@@ -135,44 +130,4 @@ function toRows(table: string[][]): Row[] {
         .slice(1)
         .map(([key = "", value = ""]) => ({ key: key.trim(), value: value.trim() }))
         .filter((r) => r.key !== "");
-}
-
-/* Small CSV parser: handles quoted cells, commas and line breaks inside quotes, and "" escapes */
-function parseCsv(text: string): string[][] {
-    const rows: string[][] = [];
-    let row: string[] = [];
-    let cell = "";
-    let quoted = false;
-
-    for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        if (quoted) {
-            if (ch === '"' && text[i + 1] === '"') {
-                cell += '"';
-                i++;
-            } else if (ch === '"') {
-                quoted = false;
-            } else {
-                cell += ch;
-            }
-        } else if (ch === '"') {
-            quoted = true;
-        } else if (ch === ",") {
-            row.push(cell);
-            cell = "";
-        } else if (ch === "\n" || ch === "\r") {
-            if (ch === "\r" && text[i + 1] === "\n") i++;
-            row.push(cell);
-            rows.push(row);
-            row = [];
-            cell = "";
-        } else {
-            cell += ch;
-        }
-    }
-    if (cell !== "" || row.length > 0) {
-        row.push(cell);
-        rows.push(row);
-    }
-    return rows;
 }

@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import SiteLogo from "../components/SiteLogo";
 import Footer from "../components/Footer";
 import useInView from "../hooks/useInView";
+import useSchedule from "../hooks/useSchedule";
+import { dateKey, type ScheduleEntry } from "../lib/schedule";
 import bannerPhoto from "../assets/pictures/A7402232 PNG.png";
 
 
@@ -79,13 +81,18 @@ const MONTHS = [
 ];
 
 function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpen: (open: boolean) => void }) {
+    const { schedule, status } = useSchedule();
     const [today] = useState(() => new Date());
-    const year = today.getFullYear();
-    const month = today.getMonth();
-    const [selectedDay, setSelectedDay] = useState<number | null>(null);
+    /* First day of the month on screen */
+    const [viewDate, setViewDate] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
+    const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    const selectedKey = selectedDate ? keyOf(selectedDate) : null;
 
     /* Blank cells before the 1st so it lands under the right weekday */
-    const firstWeekday = new Date(year, month, 1).getDay();
+    const firstWeekday = viewDate.getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const cells: (number | null)[] = [
         ...Array<null>(firstWeekday).fill(null),
@@ -97,8 +104,18 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
 
     return (
         <section className="grid grid-cols-3 bg-[#151515] px-6 py-12 sm:px-10 lg:px-16">
+            {/* Month name, year and arrows */}
             <div className="col-span-1 font-['Bebas_Neue',sans-serif] text-white text-5xl text-right pr-5 mr-5 border-r-2 border-white/50">
                 {MONTHS[month]}
+                <div className="text-2xl text-white/50">{year}</div>
+                <div className="mt-4 flex justify-end gap-2">
+                    <MonthButton label="Previous month" onClick={() => setViewDate(new Date(year, month - 1, 1))}>
+                        &#8592;
+                    </MonthButton>
+                    <MonthButton label="Next month" onClick={() => setViewDate(new Date(year, month + 1, 1))}>
+                        &#8594;
+                    </MonthButton>
+                </div>
             </div>
             <div className="mx-auto max-w-5xl w-full">
                 {/* Weekday labels - one per column */}
@@ -120,39 +137,161 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
                             <CalendarButton
                                 key={day}
                                 day={day}
+                                hasSchedule={schedule.has(dateKey(year, month, day))}
                                 onClick={() => {
-                                    setSelectedDay(day);
+                                    setSelectedDate(new Date(year, month, day));
                                     setPanelOpen(true);
                                 }}
                             />
                         ),
                     )}
                 </div>
+
+                {status === "error" ? (
+                    <p role="alert" className="mt-5 font-['Montserrat',sans-serif] text-sm text-red-400">
+                        Couldn't load the schedule. Try refreshing the page.
+                    </p>
+                ) : null}
             </div>
 
-            {/* Day panel - slides in from the right */}
-            <div
-                className={`fixed right-0 top-0 z-300 h-full w-80 bg-[#1f1f1f] p-6 text-white transition-transform duration-300 ease-out ${panelOpen ? "translate-x-0" : "translate-x-full"}`}
-            >
-                <button type="button" onClick={() => setPanelOpen(false)} className="text-sm text-white/60 hover:text-white">
-                    Close
-                </button>
-                <p className="mt-6 font-['Montserrat',sans-serif]">
-                    {selectedDay !== null ? `${month + 1}/${selectedDay}/${year}` : ""}
-                </p>
-            </div>
+            <DayPanel
+                date={selectedDate}
+                entries={(selectedKey && schedule.get(selectedKey)) || []}
+                status={status}
+                open={panelOpen}
+                onClose={() => setPanelOpen(false)}
+            />
         </section>
     );
 }
 
-function CalendarButton({ day, onClick }: { day: number; onClick: () => void }) {
+function keyOf(date: Date) {
+    return dateKey(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function MonthButton({ label, onClick, children }: { label: string; onClick: () => void; children: string }) {
+    return (
+        <button
+            type="button"
+            aria-label={label}
+            onClick={onClick}
+            className="h-10 w-10 border border-white/30 text-lg text-white transition-colors hover:border-blue-500 hover:bg-blue-500/40"
+        >
+            {children}
+        </button>
+    );
+}
+
+function CalendarButton({ day, hasSchedule, onClick }: { day: number; hasSchedule: boolean; onClick: () => void }) {
     return (
         <button
             type="button"
             onClick={onClick}
-            className="aspect-square  w-full border font-['Montserrat',sans-serif] transition-all text-sm font-semibold hover:bg-blue-500/40 hover:duration-100 hover:scale-105 active:bg-blue-500/50 active:scale-100 text-white"
+            className="relative aspect-square  w-full border font-['Montserrat',sans-serif] transition-all text-sm font-semibold hover:bg-blue-500/40 hover:duration-100 hover:scale-105 active:bg-blue-500/50 active:scale-100 text-white"
         >
             {day}
+            {/* Dot on days that have something scheduled */}
+            {hasSchedule ? (
+                <span
+                    className="absolute bottom-[14%] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-blue-500"
+                    aria-hidden="true"
+                />
+            ) : null}
         </button>
+    );
+}
+
+/* Day panel - slides in from the right */
+function DayPanel({
+    date,
+    entries,
+    status,
+    open,
+    onClose,
+}: {
+    date: Date | null;
+    entries: ScheduleEntry[];
+    status: "loading" | "ok" | "error";
+    open: boolean;
+    onClose: () => void;
+}) {
+    /* Escape closes the panel */
+    useEffect(() => {
+        if (!open) return;
+        const handleKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") onClose();
+        };
+        window.addEventListener("keydown", handleKey);
+        return () => window.removeEventListener("keydown", handleKey);
+    }, [open, onClose]);
+
+    const emptyText = { loading: "Loading...", error: "Couldn't load the schedule.", ok: "Nothing scheduled." }[status];
+
+    return (
+        <aside
+            aria-label="Day schedule"
+            inert={!open}
+            className={`fixed right-0 top-0 z-300 h-full w-full overflow-y-auto border-l border-white/10 bg-[#1f1f1f] p-6 font-['Montserrat',sans-serif] text-white transition-transform duration-300 ease-out motion-reduce:transition-none sm:w-96 sm:p-8 ${open ? "translate-x-0" : "translate-x-full"}`}
+        >
+            <button type="button" onClick={onClose} className="text-sm text-white/60 hover:text-white">
+                Close
+            </button>
+
+            {date ? (
+                <>
+                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+                        {date.toLocaleDateString("en-US", { weekday: "long" })}
+                    </p>
+                    <h3 className="mt-1 font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em]">
+                        {MONTHS[date.getMonth()]} {date.getDate()}
+                    </h3>
+                    <div className="mt-4 h-0.5 w-16 bg-blue-500" aria-hidden="true" />
+
+                    {entries.length === 0 ? <p className="mt-8 text-sm text-white/50">{emptyText}</p> : null}
+                    {entries.map((entry, i) => (
+                        <DayEntry key={i} entry={entry} />
+                    ))}
+                </>
+            ) : null}
+        </aside>
+    );
+}
+
+/* One row of the sheet: time and place, then each group's workout, then notes */
+function DayEntry({ entry }: { entry: ScheduleEntry }) {
+    return (
+        <div className="mt-8">
+            {entry.time || entry.location ? (
+                <p className="text-sm font-semibold">
+                    {[entry.time, entry.location].filter(Boolean).join("  ·  ")}
+                </p>
+            ) : null}
+
+            <div className="mt-4 space-y-3">
+                {entry.groups.map((group, i) => (
+                    <div key={i} className="border-l-4 border-blue-500 bg-white/5 px-4 py-3">
+                        {group.name ? (
+                            <p className="font-['Bebas_Neue',sans-serif] text-2xl leading-none tracking-[0.04em]">
+                                {group.name}
+                            </p>
+                        ) : null}
+                        {group.athletes.length > 0 ? (
+                            <p className="mt-1 text-xs leading-relaxed text-white/60">{group.athletes.join(", ")}</p>
+                        ) : null}
+                        {/* pre-line keeps line breaks typed into the sheet cell */}
+                        {group.workout ? (
+                            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">{group.workout}</p>
+                        ) : null}
+                    </div>
+                ))}
+            </div>
+
+            {entry.notes ? (
+                <div className="mt-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Notes</p>
+                    <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-white/80">{entry.notes}</p>
+                </div>
+            ) : null}
+        </div>
     );
 }
