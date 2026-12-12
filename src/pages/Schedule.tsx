@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import SiteLogo from "../components/SiteLogo";
 import Footer from "../components/Footer";
+import CloseIcon from "../components/CloseIcon";
 import useInView from "../hooks/useInView";
 import useSchedule from "../hooks/useSchedule";
 import { dateKey, type ScheduleEntry } from "../lib/schedule";
@@ -91,6 +92,12 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
     const month = viewDate.getMonth();
     const selectedKey = selectedDate ? keyOf(selectedDate) : null;
 
+    /* Keeps the calendar on the same month as the chosen day */
+    const selectDate = (date: Date) => {
+        setSelectedDate(date);
+        setViewDate(new Date(date.getFullYear(), date.getMonth(), 1));
+    };
+
     /* Blank cells before the 1st so it lands under the right weekday */
     const firstWeekday = viewDate.getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -103,12 +110,16 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
     while (cells.length % 7 !== 0) cells.push(null);
 
     return (
-        <section className="grid grid-cols-3 bg-[#151515] px-6 py-12 sm:px-10 lg:px-16">
+        /* Phones stack the month above the days. From md: up it's three columns (the last one empty),
+           equal thirds on desktop but never too narrow for the month name or the day boxes */
+        <section className="grid bg-[#151515] px-6 py-12 sm:px-10 md:grid-cols-[minmax(14rem,1fr)_minmax(24rem,1fr)_minmax(0,1fr)] lg:px-16">
             {/* Month name, year and arrows */}
-            <div className="col-span-1 font-['Bebas_Neue',sans-serif] text-white text-5xl text-right pr-5 mr-5 border-r-2 border-white/50">
-                {MONTHS[month]}
-                <div className="text-2xl text-white/50">{year}</div>
-                <div className="mt-4 flex justify-end gap-2">
+            <div className="mx-auto mb-6 flex w-full max-w-md items-end justify-between border-b-2 border-white/50 pb-4 font-['Bebas_Neue',sans-serif] text-white text-5xl md:mx-0 md:mb-0 md:block md:w-auto md:max-w-none md:text-right md:pr-5 md:mr-5 md:pb-0 md:border-b-0 md:border-r-2">
+                <div>
+                    {MONTHS[month]}
+                    <div className="text-2xl text-white/50">{year}</div>
+                </div>
+                <div className="flex justify-end gap-2 md:mt-4">
                     <MonthButton label="Previous month" onClick={() => setViewDate(new Date(year, month - 1, 1))}>
                         &#8592;
                     </MonthButton>
@@ -117,13 +128,13 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
                     </MonthButton>
                 </div>
             </div>
-            <div className="mx-auto max-w-5xl w-full">
+            <div className="mx-auto max-w-md md:max-w-5xl w-full">
                 {/* Weekday labels - one per column */}
-                <div className="grid grid-cols-7 gap-2">
+                <div className="grid grid-cols-7 gap-1 md:gap-2">
                     {WEEKDAYS.map((day) => (
                         <div
                             key={day}
-                            className="text-center font-['Montserrat',sans-serif] text-xs font-semibold uppercase tracking-[0.2em] text-white/50"
+                            className="text-center font-['Montserrat',sans-serif] text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-white/50 md:text-xs md:tracking-[0.2em]"
                         >
                             {day}
                         </div>
@@ -131,7 +142,7 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
                 </div>
 
                 {/* Day buttons - 7 columns, one row per week */}
-                <div className="mt-3 grid grid-cols-7 gap-2">
+                <div className="mt-3 grid grid-cols-7 gap-1 md:gap-2">
                     {cells.map((day, i) =>
                         day === null ? <div key={`blank-${i}`} /> : (
                             <CalendarButton
@@ -139,7 +150,7 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
                                 day={day}
                                 hasSchedule={schedule.has(dateKey(year, month, day))}
                                 onClick={() => {
-                                    setSelectedDate(new Date(year, month, day));
+                                    selectDate(new Date(year, month, day));
                                     setPanelOpen(true);
                                 }}
                             />
@@ -159,6 +170,7 @@ function Calendar({ panelOpen, setPanelOpen }: { panelOpen: boolean; setPanelOpe
                 entries={(selectedKey && schedule.get(selectedKey)) || []}
                 status={status}
                 open={panelOpen}
+                onSelectDate={selectDate}
                 onClose={() => setPanelOpen(false)}
             />
         </section>
@@ -175,7 +187,7 @@ function MonthButton({ label, onClick, children }: { label: string; onClick: () 
             type="button"
             aria-label={label}
             onClick={onClick}
-            className="h-10 w-10 border border-white/30 text-lg text-white transition-colors hover:border-blue-500 hover:bg-blue-500/40"
+            className="h-11 w-11 md:h-10 md:w-10 border border-white/30 text-lg text-white transition-colors hover:border-blue-500 hover:bg-blue-500/40"
         >
             {children}
         </button>
@@ -201,18 +213,20 @@ function CalendarButton({ day, hasSchedule, onClick }: { day: number; hasSchedul
     );
 }
 
-/* Day panel - slides in from the right */
+/* Day panel - slides in from the right. A sidebar on desktop, the whole screen on phones */
 function DayPanel({
     date,
     entries,
     status,
     open,
+    onSelectDate,
     onClose,
 }: {
     date: Date | null;
     entries: ScheduleEntry[];
     status: "loading" | "ok" | "error";
     open: boolean;
+    onSelectDate: (date: Date) => void;
     onClose: () => void;
 }) {
     /* Escape closes the panel */
@@ -230,16 +244,28 @@ function DayPanel({
     return (
         <aside
             aria-label="Day schedule"
+            data-day-panel
             inert={!open}
-            className={`fixed right-0 top-0 z-300 h-full w-full overflow-y-auto border-l border-white/10 bg-[#1f1f1f] p-6 font-['Montserrat',sans-serif] text-white transition-transform duration-300 ease-out motion-reduce:transition-none sm:w-96 sm:p-8 ${open ? "translate-x-0" : "translate-x-full"}`}
+            className={`fixed right-0 top-0 z-300 flex h-dvh w-full flex-col border-l border-white/10 bg-[#1f1f1f] font-['Montserrat',sans-serif] text-white transition-transform duration-300 ease-out motion-reduce:transition-none md:block md:h-full md:w-96 md:overflow-y-auto md:p-8 ${open ? "translate-x-0" : "translate-x-full"}`}
         >
-            <button type="button" onClick={onClose} className="text-sm text-white/60 hover:text-white">
-                Close
+            {/* An X in the same spot as the menu's on phones, the word "Close" on desktop */}
+            <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close"
+                className="mt-7 mr-4 flex h-12 w-12 shrink-0 items-center justify-center self-end text-sm sm:mt-10 sm:mr-8 md:m-0 md:inline md:h-auto md:w-auto md:text-white/60 md:hover:text-white"
+            >
+                <CloseIcon className="md:hidden" />
+                <span className="hidden md:inline">Close</span>
             </button>
 
+            {/* On phones only this part scrolls. The key resets it to the top for each day */}
             {date ? (
-                <>
-                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+                <div
+                    key={date.getTime()}
+                    className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-8 sm:px-10 md:overflow-visible md:p-0"
+                >
+                    <p className="mt-2 md:mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
                         {date.toLocaleDateString("en-US", { weekday: "long" })}
                     </p>
                     <h3 className="mt-1 font-['Bebas_Neue',sans-serif] text-5xl leading-none tracking-[0.04em]">
@@ -251,9 +277,44 @@ function DayPanel({
                     {entries.map((entry, i) => (
                         <DayEntry key={i} entry={entry} />
                     ))}
-                </>
+                </div>
+            ) : null}
+
+            {/* Flip through days without going back to the calendar */}
+            {date ? (
+                <div className="flex shrink-0 justify-between border-t border-white/10 px-6 py-4 sm:px-10 md:hidden">
+                    <DayStepButton date={addDays(date, -1)} direction="previous" onSelectDate={onSelectDate} />
+                    <DayStepButton date={addDays(date, 1)} direction="next" onSelectDate={onSelectDate} />
+                </div>
             ) : null}
         </aside>
+    );
+}
+
+function addDays(date: Date, days: number) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function DayStepButton({
+    date,
+    direction,
+    onSelectDate,
+}: {
+    date: Date;
+    direction: "previous" | "next";
+    onSelectDate: (date: Date) => void;
+}) {
+    const label = `${WEEKDAYS[date.getDay()]} ${date.getDate()}`;
+
+    return (
+        <button
+            type="button"
+            aria-label={`${direction === "previous" ? "Previous" : "Next"} day, ${date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}`}
+            onClick={() => onSelectDate(date)}
+            className="h-12 border border-white/30 px-5 font-['Bebas_Neue',sans-serif] text-xl tracking-[0.04em] transition-colors hover:border-blue-500 hover:bg-blue-500/40 active:bg-blue-500/50"
+        >
+            {direction === "previous" ? `← ${label}` : `${label} →`}
+        </button>
     );
 }
 

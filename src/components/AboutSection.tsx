@@ -72,7 +72,7 @@ export default function AboutSection() {
             <img
               src={photo}
               alt="Feather River Distance Track Club runners"
-              className="h-[340px] w-full object-cover object-center sm:h-[420px] lg:h-[480px]"
+              className="aspect-[7/5] w-full object-cover object-center sm:aspect-auto sm:h-[420px] lg:h-[480px]"
             />
           </div>
         </div>

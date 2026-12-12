@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* short: applies on phones held sideways */
+@custom-variant short (@media (max-height: 500px));
+
 @font-face {
   font-family: "Bebas Neue";
   src: url("./assets/Bebas_Neue/BebasNeue-Regular.ttf") format("truetype");
@@ -14,6 +17,29 @@
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+}
+
+:root {
+  /* One header/logo pixel as designed at 1920px wide. Scales with the screen,
+     down to 75% so the text stays readable. */
+  --header-px: max(0.75px, calc(100vw / 1920));
+}
+
+html {
+  /* Screens wider than 1920px scale the whole site up so it keeps its proportions */
+  font-size: max(100%, calc(100vw / 120));
+}
+
+/* Stop the page scrolling behind the mobile menu */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Same for the schedule's day panel, which fills the screen on phones */
+@media (width < 48rem) {
+  html:has([data-day-panel]:not([inert])) {
+    overflow: hidden;
+  }
 }
 
 html,
@@ -45,3 +71,11 @@ body {
   }
 }
 
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
