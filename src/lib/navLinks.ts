@@ -5,6 +5,6 @@ export const navLinks = [
     { displayText: "Coaches", link: "/coaches" },
     { displayText: "Results", link: "/results" },
     { displayText: "Gallery", link: "/gallery" },
-    { displayText: "Team Store", link: "/" },
+    { displayText: "Schedule", link: "/schedule" },
     { displayText: "Contact", link: "/" },
 ];
